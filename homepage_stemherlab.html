@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <title>STEM HerLab – Piattaforma</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #222;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e4ef;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;               /* NUOVO: per affiancare logo e testo */
+            align-items: center;         /* NUOVO: centra verticalmente */
+            gap: 0.5rem;                 /* NUOVO: spazio tra immagine e testo */
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #4b2ca0;
+            letter-spacing: 0.05em;
+        }
+
+        .logo-img {                      /* NUOVO: stile immagine logo */
+            height: auto;
+            width: 100px;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav li a {
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        nav li a:hover {
+            background-color: #f0f2ff;
+            color: #4b2ca0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4b2ca0, #f0549a);
+            color: #fff !important;
+            border-radius: 999px;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 0.45rem 1rem;
+            border: 1px solid #4b2ca0;
+            background-color: #ffffff;
+            color: #4b2ca0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #222;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.7fr);
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: #141322;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-highlight {
+            display: inline-block;
+            background-color: #f0f2ff;
+            color: #4b2ca0;
+            border-radius: 999px;
+            padding: 0.25rem 0.9rem;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .hero-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .hero-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            background-color: #fef1f7;
+            color: #f0549a;
+            margin-bottom: 0.5rem;
+        }
+
+        /* GRID CARDS GENERICHE */
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: #222;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background-color: #f0f2ff;
+            color: #4b2ca0;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+        }
+
+        label {
+            color: #444;
+        }
+
+        input, select, textarea {
+            padding: 0.5rem 0.6rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d0d5e7;
+            font-size: 0.9rem;
+            background-color: #ffffff;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            margin-top: 1rem;
+        }
+
+        /* LAYOUT SECONDARIO */
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .timeline {
+            border-left: 2px solid #e0e4ef;
+            padding-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-item span {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #e0e4ef;
+            padding: 1.5rem 1.5rem 2rem;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero, .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none; /* semplificazione: in produzione andrebbe un menu mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+            <img src="logo.png" alt="Logo STEM HerLab" class="logo-img" />
+        
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#mentoring">Match Mentoring</a></li>
+                <li><a href="#form-studentesse">Iscriviti</a></li>
+                <li><a href="#storie">Storie che Mancavano</a></li>
+                <li><a href="#opendays">STEM Open Days 2.0</a></li>
+                <li><a href="#dati">Dati & Grafici</a></li>
+            </ul>
+        </nav>
+        <div style="display:flex; gap:0.5rem;">
+            <a href="#login" class="btn-secondary">Login</a>
+            <a href="#form-studentesse" class="btn-primary">Registrati</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO / HOME -->
+    <section id="hero" class="hero">
+        <div>
+            <div class="hero-highlight">Ridurre il gender gap nelle STEM</div>
+            <h1>Piattaforma STEM HerLab</h1>
+            <p>
+                Un ecosistema digitale che combina mentoring intelligente, dati real-time,
+                testimonianze e esperienze pratiche per sostenere l’ingresso e la permanenza
+                delle ragazze nei percorsi STEM.
+            </p>
+            <div class="hero-buttons">
+                <a href="#form-studentesse" class="btn-primary">Iscriviti come studentessa</a>
+                <a href="#mentoring" class="btn-secondary">Scopri il mentoring</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>Mentoring</strong><br />
+                    Match personalizzati basati su percorso, interessi e territorio.
+                </div>
+                <div>
+                    <strong>Storie</strong><br />
+                    Role model verificati, startup fondate da donne, carriere tech.
+                </div>
+                <div>
+                    <strong>Dati</strong><br />
+                    Indicatori da fonti ufficiali e analytics in tempo reale.
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-badge">Match Mentoring Intelligente</div>
+            <h2>Una community che riduce il "confidence gap"</h2>
+            <p>
+                Le studentesse vengono abbinate a mentori affini per percorso di studi,
+                interessi professionali, territorio e difficoltà dichiarate. Il sistema
+                sfrutta indicatori DESI, Bilancio di Genere MUR e Osservatorio DNF
+                per creare percorsi di supporto personalizzati.
+            </p>
+        </div>
+    </section>
+
+    <!-- MATCH MENTORING -->
+    <section id="mentoring">
+        <h2 class="section-title">Match Mentoring Intelligente</h2>
+        <p class="section-subtitle">
+            Un sistema di abbinamento tra studentesse e mentor basato su dati reali, interessi,
+            competenze e bisogni dichiarati, per affrontare il “confidence gap” e sostenere
+            le scelte formative e professionali.
+        </p>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="pill">Profilo studentesse</span>
+                <h3>Dati personali e interessi</h3>
+                <p>
+                    Ogni ragazza compila un form con dati anagrafici, percorso di studi,
+                    aree STEM di interesse, difficoltà percepite e preferenze sul tipo di mentor.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="pill">Profilo mentor</span>
+                <h3>Ruoli e competenze</h3>
+                <p>
+                    Le mentor indicano settore, ruolo, esperienza, disponibilità e tematiche
+                    su cui possono offrire supporto (career coaching, tesi, ingresso nel lavoro, ecc.).
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="pill">Algoritmo di matching</span>
+                <h3>Affinità & percorsi personalizzati</h3>
+                <p>
+                    Il sistema calcola punteggi di affinità su base disciplinare, geografica
+                    e motivazionale, creando match stabili e supportivi nel tempo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM STUDENTESSE -->
+    <section id="form-studentesse">
+        <h2 class="section-title">Iscriviti come studentessa</h2>
+        <p class="section-subtitle">
+            Compila il form per entrare nella community STEM HerLab, accedere al mentoring,
+            alle Storie che Mancavano e agli STEM Open Days 2.0.
+        </p>
+
+        <div class="two-columns">
+            <form class="card">
+                <h3 style="margin-bottom:0.75rem;">Dati personali</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome">Nome</label>
+                        <input id="nome" name="nome" type="text" placeholder="Nome" />
+                    </div>
+                    <div class="form-group">
+                        <label for="cognome">Cognome</label>
+                        <input id="cognome" name="cognome" type="text" placeholder="Cognome" />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="nome@esempio.it" />
+                    </div>
+                    <div class="form-group">
+                        <label for="regione">Regione</label>
+                        <select id="regione" name="regione">
+                            <option value="">Seleziona...</option>
+                            <option>Lombardia</option>
+                            <option>Lazio</option>
+                            <option>Piemonte</option>
+                            <!-- altre regioni -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="livello">Livello di studi</label>
+                        <select id="livello" name="livello">
+                            <option value="">Seleziona...</option>
+                            <option>Liceo</option>
+                            <option>ITS</option>
+                            <option>Laurea triennale</option>
+                            <option>Laurea magistrale</option>
+                            <option>Dottorato</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="corso">Corso di studi (attuale o desiderato)</label>
+                        <input id="corso" name="corso" type="text" placeholder="Es. Ingegneria Informatica" />
+                    </div>
+                </div>
+
+                <h3 style="margin:1.25rem 0 0.5rem;">Interessi e obiettivi</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="aree">Aree STEM di interesse</label>
+                        <select id="aree" name="aree">
+                            <option value="">Seleziona...</option>
+                            <option>Intelligenza Artificiale</option>
+                            <option>Data Science</option>
+                            <option>Robotica</option>
+                            <option>Cybersecurity</option>
+                            <option>Elettronica</option>
+                            <option>Altro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ruolo-desiderato">Ruolo professionale desiderato</label>
+                        <input id="ruolo-desiderato" name="ruolo_desiderato" type="text" placeholder="Es. Data Scientist, Ricercatrice..." />
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top:0.75rem;">
+                    <label for="difficolta">Difficoltà percepite / bisogni di supporto</label>
+                    <textarea id="difficolta" name="difficolta" placeholder="Es. scarsa fiducia, orientamento, mancanza di role model..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Invia iscrizione</button>
+                </div>
+            </form>
+
+            <div class="card">
+                <h3>Cosa succede dopo l’iscrizione</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1. Analisi del profilo</h4>
+                        <span>Interessi, percorso di studi, territorio</span>
+                        <p>
+                            Il sistema raccoglie i dati inseriti nel form e li integra con indicatori
+                            ufficiali su iscrizioni femminili, tassi occupazionali e competenze digitali.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2. Proposta di abbinamento</h4>
+                        <span>Match mentoring intelligente</span>
+                        <p>
+                            Vengono identificati i mentor più affini per percorso, settore e area geografica.
+                            La studentessa visualizza i profili e riceve il contatto del mentor assegnato.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>3. Percorso di mentoring</h4>
+                        <span>Supporto continuativo</span>
+                        <p>
+                            Il mentoring può includere orientamento, revisione CV, simulazioni di colloquio,
+                            confronto su esperienze universitarie e professionali.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORIE CHE MANCAVANO -->
+    <section id="storie">
+        <h2 class="section-title">Storie che Mancavano</h2>
+        <p class="section-subtitle">
+            Un archivio di testimonianze brevi e verificabili su carriere femminili nel mondo STEM:
+            startup fondate da donne, progetti innovativi e percorsi professionali che rompono gli stereotipi.
+        </p>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="pill">Startup</span>
+                <h3>AI4Care – Fondatrice: Giulia Rossi</h3>
+                <p>
+                    Piattaforma di intelligenza artificiale per la telemedicina, nata da un dottorato in
+                    ingegneria biomedica. La startup ha sviluppato modelli predittivi per l’assistenza domiciliare.
+                </p>
+                <p style="margin-top:0.5rem; font-size:0.8rem;">
+                    Link verificato: <a href="#">Sito ufficiale</a>
+                </p>
+            </div>
+            <div class="card">
+                <span class="pill">Ricerca</span>
+                <h3>Chiara Bianchi – Ricercatrice in Cybersecurity</h3>
+                <p>
+                    Responsabile di un laboratorio universitario di sicurezza delle reti, coordina progetti
+                    europei sulla protezione delle infrastrutture critiche e la formazione di giovani ricercatrici.
+                </p>
+            </div>
+            <div class="card">
+                <span class="pill">Impresa</span>
+                <h3>TechMakers – Azienda fondata da un team femminile</h3>
+                <p>
+                    PMI innovativa che sviluppa soluzioni IoT per l’industria manifatturiera. Il management team
+                    è composto in maggioranza da ingegnere elettroniche e informatiche.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEM OPEN DAYS 2.0 -->
+    <section id="opendays">
+        <h2 class="section-title">STEM Open Days 2.0</h2>
+        <p class="section-subtitle">
+            Eventi ibridi online e in presenza, realizzati in scuole, università e centri di ricerca.
+            Laboratori di coding, robotica, AI, cybersecurity e simulazioni di laboratorio per un contatto diretto con le discipline STEM.
+        </p>
+
+        <div class="two-columns">
+            <div class="card">
+                <h3>Prossimi eventi</h3>
+                <ul style="list-style:none; font-size:0.9rem; margin-top:0.5rem;">
+                    <li style="margin-bottom:0.8rem;">
+                        <strong>Open Day AI & Robotica – Torino</strong><br />
+                        15 marzo 2026 · Politecnico di Torino · <em>In presenza</em><br />
+                        <a href="#" class="btn-secondary" style="margin-top:0.3rem;">Iscriviti</a>
+                    </li>
+                    <li style="margin-bottom:0.8rem;">
+                        <strong>Cybersecurity Lab – Online</strong><br />
+                        7 aprile 2026 · Evento virtuale · <em>Online</em><br />
+                        <a href="#" class="btn-secondary" style="margin-top:0.3rem;">Iscriviti</a>
+                    </li>
+                    <li>
+                        <strong>STEM Open Day 2.0 – Milano</strong><br />
+                        20 maggio 2026 · Università degli Studi · <em>Ibrido</em><br />
+                        <a href="#" class="btn-secondary" style="margin-top:0.3rem;">Iscriviti</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Attività previste</h3>
+                <ul style="font-size:0.9rem; margin-left:1.1rem; margin-top:0.5rem;">
+                    <li>Laboratori pratici di coding e sviluppo web</li>
+                    <li>Robotica e automazione con kit didattici</li>
+                    <li>Introduzione all’intelligenza artificiale e al machine learning</li>
+                    <li>Simulazioni di attacchi e difesa in cybersecurity</li>
+                    <li>Incontri con studentesse universitarie, ricercatrici e professioniste</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATI & GRAFICI -->
+    <section id="dati">
+        <h2 class="section-title">Dati & Grafici</h2>
+        <p class="section-subtitle">
+            Visualizzazioni interattive basate su dati real-time: iscrizioni femminili ai corsi STEM,
+            tassi di occupazione, retribuzioni, differenze territoriali e impatto delle attività di STEM HerLab.
+        </p>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="pill">Iscrizioni</span>
+                <h3>Trend di iscrizione delle studentesse</h3>
+                <p>
+                    Grafici che mostrano l’andamento delle iscrizioni alla piattaforma e ai corsi STEM
+                    nel tempo, suddivisi per area disciplinare e regione.
+                </p>
+            </div>
+            <div class="card">
+                <span class="pill">Mentoring</span>
+                <h3>Impatto del mentoring</h3>
+                <p>
+                    Indicatori sul numero di match attivi, durata delle relazioni di mentoring e
+                    feedback delle partecipanti sui percorsi di supporto.
+                </p>
+            </div>
+            <div class="card">
+                <span class="pill">Open Days</span>
+                <h3>Partecipazione agli STEM Open Days 2.0</h3>
+                <p>
+                    Statistiche sulle partecipazioni per evento, tipologia di attività e ritorno
+                    in termini di iscrizioni a percorsi formativi STEM.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>© STEM HerLab – Piattaforma per l’inclusione nelle STEM</div>
+        <div>NM</div>
+        <div>Prototipo sperimentale basato su dati. Progetto Hackaton.</div>
+        
+    </div>
+</footer>
+
+</body>
+</html>
